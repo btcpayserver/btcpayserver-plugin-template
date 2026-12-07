@@ -10,6 +10,7 @@
   <Folder Name="/misc/">
     <File Path=".gitattributes" />
     <File Path=".gitignore" />
+    <File Path="global.json" />
     <File Path="LICENSE" />
     <File Path="plugin-env.sh" />
     <File Path="plugin-register.sh" />
