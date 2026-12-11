@@ -15,22 +15,25 @@
     <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
   </PropertyGroup>
 
-  <!-- This will make sure that referencing BTCPayServer doesn't put any artifact in the published directory -->
+  <!-- EF tooling needs the host's dependencies in development, but not in Release packages. -->
   <ItemDefinitionGroup>
     <ProjectReference>
       <Properties>StaticWebAssetsEnabled=false</Properties>
-      <Private>false</Private>
-      <ExcludeAssets>runtime;native;build;buildTransitive;contentFiles</ExcludeAssets>
+      <Private Condition="'$(Configuration)' == 'Release'">false</Private>
+      <ExcludeAssets Condition="'$(Configuration)' == 'Release'">runtime;native;build;buildTransitive;contentFiles</ExcludeAssets>
     </ProjectReference>
   </ItemDefinitionGroup>
 
 
-  <!-- For EF migration tooling, uncomment this and match the host's EF Core version.
+  <!-- For EF migration tooling, uncomment this and match the host's EF Core and Roslyn versions.
+  Align the workspace packages with the host's Roslyn version to avoid restore conflicts.
   EF Core and Npgsql runtime APIs are inherited from BTCPay Server; do not pin them
-  or Roslyn independently unless your plugin has a specific requirement. -->
+  independently unless your plugin has a specific requirement. -->
   <!--
   <ItemGroup Condition="$(Configuration) != 'Release'">
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.12.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.12.0" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
